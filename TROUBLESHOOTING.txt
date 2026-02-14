@@ -1,0 +1,493 @@
+📋 TROUBLESHOOTING & FAQ
+================================================================================
+
+❓ PERTANYAAN UMUM (FAQ)
+
+Q1: Apakah saya perlu install sesuatu?
+A: Tidak! Website ini murni HTML/CSS/JavaScript. Hanya butuh:
+   ├─ Browser modern (Chrome, Firefox, Safari, Edge)
+   ├─ VS Code (optional, untuk edit file)
+   └─ Live Server extension (optional, untuk development)
+
+Q2: Bisakah diakses dari mobile?
+A: Ya! Website fully responsive. Buka di Chrome/Safari mobile, 
+   semua fitur berfungsi sempurna.
+
+Q3: Apakah musik harus MP3?
+A: MP3 recommended, tapi WAV/OGG juga support. 
+   Nama file HARUS persis: music.mp3
+
+Q4: Bisakah saya upload ke website?
+A: Ya! Gunakan GitHub Pages, Netlify, atau Vercel (semua GRATIS).
+   Ikuti dokumentasi di README.md untuk detail.
+
+Q5: Apakah bisa diedit dengan Notepad?
+A: Ya! Notepad biasa bisa, tapi VS Code jauh lebih nyaman.
+   Download free di: https://code.visualstudio.com/
+
+Q6: Apakah bisa ditampilkan fullscreen?
+A: Ya! Tekan F11 untuk fullscreen di browser.
+   Tekan F11 lagi untuk keluar fullscreen.
+
+Q7: Apakah ada password atau login?
+A: Tidak ada. Website ini simple & direct, tanpa login.
+
+Q8: Berapa besar ukuran file?
+A: Kurang dari 500KB (sangat ringan).
+   Foto & musik tidak termasuk (tergantung file Anda).
+
+Q9: Apakah bisa printable?
+A: Ya! Tekan Ctrl+P untuk print. Musik section tidak ikut print.
+
+Q10: Apakah support offline?
+A: Ya! Buka Index.html langsung dari file system.
+   Musik & foto harus ada di folder /assets/.
+
+================================================================================
+
+⚠️ MASALAH & SOLUSI
+
+MASALAH: "Foto tidak muncul" atau "Image broken"
+
+PENYEBAB:
+  1. Nama file salah (bukan "foto.jpg")
+  2. Lokasi file salah (bukan di /assets/)
+  3. Format salah (bukan JPG/JPEG)
+  4. File corrupt atau terlalu besar
+
+SOLUSI:
+  Langkah 1: Check nama file
+  ├─ Buka folder: Website Valentine/assets/
+  ├─ Pastikan ada file bernama: "foto.jpg"
+  ├─ Jika ada "Foto.jpg" atau "FOTO.JPG", rename ke "foto.jpg"
+  └─ Nama CASE SENSITIVE (harus lowercase)
+
+  Langkah 2: Check lokasi
+  ├─ File HARUS di: /assets/ folder
+  ├─ Path lengkap: Website Valentine/assets/foto.jpg
+  └─ Jika salah folder, pindah ke folder yang benar
+
+  Langkah 3: Check format
+  ├─ File HARUS berformat JPG/JPEG
+  ├─ Jika PNG, convert terlebih dahulu (gunakan online tool)
+  ├─ Jangan gunakan GIF atau format lain
+  └─ Compress jika terlalu besar (max 5MB)
+
+  Langkah 4: Reload browser
+  ├─ Tekan Ctrl+R untuk refresh
+  ├─ Atau tekan Ctrl+Shift+R untuk hard refresh (clear cache)
+  └─ Tunggu sampai halaman fully load
+
+  Langkah 5: Check console
+  ├─ Tekan F12 untuk buka Developer Tools
+  ├─ Buka tab "Console"
+  ├─ Lihat error message yang muncul
+  ├─ Error message akan memberi clue letak masalahnya
+  └─ Screenshot error dan search di Google
+
+================================================================================
+
+MASALAH: "Musik tidak terdengar" atau "Audio not playing"
+
+PENYEBAB:
+  1. File musik tidak ada atau nama salah
+  2. Format audio tidak support
+  3. Browser block autoplay
+  4. Volume 0% atau tidak ada output device
+
+SOLUSI:
+  Langkah 1: Check musik file
+  ├─ Buka folder: Website Valentine/assets/
+  ├─ Pastikan ada file: "music.mp3"
+  ├─ Jika tidak ada, HARUS ditambahkan terlebih dahulu
+  ├─ Jika ada tapi nama berbeda, rename ke "music.mp3"
+  └─ Nama CASE SENSITIVE (harus lowercase)
+
+  Langkah 2: Check format
+  ├─ File HARUS berformat MP3
+  ├─ Jika WAV, convert ke MP3 (gunakan Audacity atau online tool)
+  ├─ Jangan gunakan FLAC, M4A, atau format lain
+  ├─ Gunakan: cloudconvert.com untuk convert free
+  └─ Pastikan file tidak corrupt (play di VLC player terlebih dahulu)
+
+  Langkah 3: Klik Play button
+  ├─ Chrome/Firefox block autoplay (normal behavior)
+  ├─ User HARUS click Play button untuk first time play
+  ├─ Setelah itu autoplay akan bekerja (di beberapa browser)
+  └─ Ini adalah security feature, bukan bug
+
+  Langkah 4: Check volume
+  ├─ Pastikan slider volume tidak di 0%
+  ├─ Check sistem volume di OS Anda
+  ├─ Check speaker/headset terhubung dengan baik
+  ├─ Coba test audio di browser lain atau VLC player
+  └─ Jika perlu, update audio driver
+
+  Langkah 5: Try different browser
+  ├─ Chrome/Edge: Audio MP3 ✓ support 100%
+  ├─ Firefox: Audio MP3 ✓ support 100%
+  ├─ Safari: Audio MP3 ✓ support (tapi bisa berbeda behavior)
+  ├─ Mobile Chrome: ✓ support dengan tap Play
+  └─ Mobile Safari: ✓ support dengan tap Play
+
+  Langkah 6: Clear cache & reload
+  ├─ Ctrl+Shift+Del untuk open Clear Browsing Data
+  ├─ Check: Cookies, Cached Images/Files
+  ├─ Click "Clear data"
+  ├─ Reload page (Ctrl+R)
+  └─ Coba play musik lagi
+
+  Langkah 7: Create dummy audio file
+  ├─ Jika tidak ada musik yang cocok, buat dummy file
+  ├─ Buka: https://voicemaker.in/
+  ├─ Type: "I love you"
+  ├─ Download as MP3
+  ├─ Rename ke: music.mp3
+  ├─ Pindah ke /assets/
+  └─ Sekarang musik ada, walaupun simple
+
+================================================================================
+
+MASALAH: "Animasi lag atau patah-patah"
+
+PENYEBAB:
+  1. Browser performance rendah
+  2. Terlalu banyak tab/aplikasi terbuka
+  3. Browser extension berat
+  4. Hardware tidak cukup powerful
+  5. Menggunakan file:// protocol (bukan Live Server)
+
+SOLUSI:
+  Langkah 1: Close aplikasi berat
+  ├─ Close Spotify, Netflix, YouTube
+  ├─ Close aplikasi lain yang consume resource
+  ├─ Buka Task Manager (Ctrl+Shift+Esc)
+  ├─ Check CPU & Memory usage
+  ├─ Close proses yang tidak perlu
+  └─ Buka kembali hanya browser dengan website
+
+  Langkah 2: Close browser tabs lain
+  ├─ Tutup tab lain yang tidak perlu
+  ├─ Ini akan free up RAM & CPU
+  ├─ Semakin sedikit tab, semakin smooth
+  └─ Ideal: Hanya 1-2 tab yang open
+
+  Langkah 3: Disable browser extensions
+  ├─ Tekan Ctrl+Shift+X (manage extensions)
+  ├─ Disable semua extension sementara
+  ├─ Atau use Incognito mode (Ctrl+Shift+N) tanpa extension
+  ├─ Cek apakah animasi lebih smooth
+  └─ Jika ya, ada extension yang problematic
+
+  Langkah 4: Clear cache
+  ├─ Ctrl+Shift+Del untuk clear browsing data
+  ├─ Check: Cached Images/Files, Cookies
+  ├─ Click "Clear data"
+  ├─ Reload website
+  └─ Coba lagi
+
+  Langkah 5: Use Live Server (bukan file protocol)
+  ├─ Jangan buka file dengan: file:///C:/...
+  ├─ Gunakan Live Server di VS Code
+  ├─ Live Server = http://localhost:5500
+  ├─ Live Server jauh lebih smooth
+  └─ File protocol bisa bikin lag
+
+  Langkah 6: Update browser
+  ├─ Browser lama bisa tidak optimal
+  ├─ Check update: Chrome/Firefox/Edge menu
+  ├─ Update ke versi terbaru
+  ├─ Restart browser setelah update
+  └─ Performa jauh lebih baik
+
+  Langkah 7: Try modern browser
+  ├─ Chrome 88+ RECOMMENDED (smooth maksimal)
+  ├─ Edge 88+ (Chromium-based, sama smooth)
+  ├─ Firefox latest (bagus juga)
+  ├─ Safari 14+ (ok, tapi berbeda behavior)
+  └─ Avoid older browser (Internet Explorer DLL)
+
+  Langkah 8: Reduce floating hearts (opsional)
+  ├─ Jika masih lag, buka Script.js
+  ├─ Baris 36: setInterval(createFloatingHeart, 2500);
+  ├─ Ubah 2500 ke 5000 (hearts lebih jarang)
+  ├─ Save dan reload
+  └─ Atau bisa di-comment buat disable hearts
+
+================================================================================
+
+MASALAH: "Live Server tidak muncul" atau "tidak ada pilihan Open with Live Server"
+
+PENYEBAB:
+  1. Extension Live Server belum diinstall
+  2. VS Code versi lama
+  3. File bukan .html extension
+  4. Extension belum ter-load
+
+SOLUSI:
+  Langkah 1: Install Live Server extension
+  ├─ Buka VS Code
+  ├─ Click icon Extensions (Ctrl+Shift+X)
+  ├─ Search: "Live Server"
+  ├─ Cari dari Ritwick Dey (official)
+  ├─ Click Install
+  ├─ Wait sampai selesai
+  └─ Reload VS Code (Ctrl+R)
+
+  Langkah 2: Check file extension
+  ├─ File HARUS bernama: Index.html (dengan .html)
+  ├─ Bukan Index.txt atau Index tanpa extension
+  ├─ Check di file explorer
+  ├─ Jika nama salah, rename dengan .html extension
+  └─ Coba klik kanan lagi
+
+  Langkah 3: Reload VS Code
+  ├─ Tutup VS Code completely
+  ├─ Buka kembali
+  ├─ Open folder Website Valentine
+  ├─ Klik kanan Index.html
+  ├─ Cari opsi: "Open with Live Server"
+  └─ Jika masih tidak ada, coba langkah 4
+
+  Langkah 4: Update VS Code
+  ├─ Buka VS Code menu Help → Check for Updates
+  ├─ Atau download fresh dari: code.visualstudio.com
+  ├─ Update ke latest version
+  ├─ Restart VS Code
+  ├─ Reinstall Live Server extension
+  └─ Coba lagi
+
+  Langkah 5: Manual start Live Server
+  ├─ Jika extension sudah install tapi tidak terdetect
+  ├─ Buka terminal di VS Code (Ctrl+`)
+  ├─ Type: npx live-server
+  ├─ Press Enter
+  ├─ Browser otomatis membuka
+  └─ Website siap diakses
+
+  Langkah 6: Alternative - Manual open
+  ├─ Jika semua tidak work, buka manual:
+  ├─ Tekan Ctrl+L di Explorer folder
+  ├─ Type path lengkap: C:\Users\HYPE AMD\Documents\Website Valentine\Index.html
+  ├─ Press Enter
+  ├─ Atau drag Index.html ke browser window
+  └─ Website akan terbuka (tanpa live reload)
+
+================================================================================
+
+MASALAH: "CSS tidak muncul" atau "styling tidak apply"
+
+PENYEBAB:
+  1. File Style.css tidak di directory yang benar
+  2. Nama file salah di HTML
+  3. Path di HTML tidak benar
+  4. Browser cache lama
+
+SOLUSI:
+  Langkah 1: Check file locations
+  ├─ HTML mencari: Style.css (exact case)
+  ├─ File HARUS ada di: Website Valentine/Style.css
+  ├─ Jika ada Style.css dan style.css, hapus yang salah
+  ├─ Keep hanya: Style.css (case sesuai di HTML)
+  └─ Reload browser
+
+  Langkah 2: Check HTML link
+  ├─ Buka Index.html
+  ├─ Baris 7: <link rel="stylesheet" href="Style.css">
+  ├─ Path HARUS "Style.css" (bukan "./Style.css")
+  ├─ Path HARUS case-sensitive sesuai nama file
+  ├─ Jika ada typo, fix dan save
+  └─ Reload browser
+
+  Langkah 3: Hard refresh
+  ├─ Tekan Ctrl+Shift+R (hard refresh, clear cache)
+  ├─ Jangan hanya Ctrl+R (mungkin load CSS lama)
+  ├─ Hard refresh force browser load CSS terbaru
+  └─ CSS seharusnya muncul
+
+  Langkah 4: Check console for errors
+  ├─ Tekan F12 untuk buka Developer Tools
+  ├─ Buka tab Console
+  ├─ Cek apakah ada error "404 not found" untuk CSS
+  ├─ Jika ada, berarti path atau nama salah
+  ├─ Fix error dan refresh
+  └─ Jika tidak ada error, reload browser sebelumnya
+
+================================================================================
+
+MASALAH: "JavaScript tidak berfungsi" atau animasi tidak jalan
+
+PENYEBAB:
+  1. File Script.js tidak ada atau nama salah
+  2. Path di HTML tidak benar
+  3. Browser block JavaScript
+  4. Syntax error di JavaScript
+
+SOLUSI:
+  Langkah 1: Check file location
+  ├─ File HARUS: Website Valentine/Script.js
+  ├─ Bukan script.js atau script.JS
+  ├─ Case SENSITIVE sesuai HTML link
+  ├─ Jika ada file duplicate, delete yang salah
+  └─ Keep: Script.js (capital S)
+
+  Langkah 2: Check HTML link
+  ├─ Buka Index.html
+  ├─ Baris terakhir: <script src="Script.js"></script>
+  ├─ Pastikan "Script.js" case-sensitive
+  ├─ Path harus benar (tidak ada typo)
+  └─ Save dan reload
+
+  Langkah 3: Hard refresh
+  ├─ Ctrl+Shift+R untuk clear cache
+  ├─ Ini force browser load JavaScript terbaru
+  └─ Reload berkali-kali jika perlu
+
+  Langkah 4: Check console for errors
+  ├─ F12 → Console tab
+  ├─ Cek error messages
+  ├─ Common errors:
+  │  ├─ "Cannot read property of undefined" = variable tidak ditemukan
+  │  ├─ "Uncaught SyntaxError" = typo di JavaScript
+  │  ├─ "404 not found" = file tidak ada
+  │  └─ Lihat line number error dan fix di Script.js
+  ├─ Fix error sesuai error message
+  └─ Reload browser
+
+  Langkah 5: Check browser settings
+  ├─ Beberapa browser block JavaScript
+  ├─ Settings → Privacy & Security → Site Settings
+  ├─ JavaScript → Allow
+  ├─ Reload website
+  └─ Seharusnya JavaScript berfungsi
+
+================================================================================
+
+MASALAH: "Website lag saat pertama kali load"
+
+PENYEBAB:
+  1. Foto/musik file terlalu besar
+  2. Browser sedang process file besar
+  3. Network connection lambat
+  4. Hardware tidak powerful enough
+
+SOLUSI:
+  Langkah 1: Compress foto
+  ├─ Foto besar = load time lama
+  ├─ Compress di: https://tinypng.com/
+  ├─ Pilih format JPG
+  ├─ Download hasil
+  ├─ Ganti foto.jpg yang lama
+  └─ Reload - seharusnya lebih cepat
+
+  Langkah 2: Compress musik
+  ├─ Musik file besar = streaming lambat
+  ├─ Gunakan Audacity (free) untuk compress
+  ├─ Export: MP3, 128kbps quality (cukup)
+  ├─ Save as music.mp3
+  ├─ Replace file lama
+  └─ Reload - seharusnya lebih cepat
+
+  Langkah 3: Check file sizes
+  ├─ Foto ideal < 2MB
+  ├─ Musik ideal < 5MB
+  ├─ Jika lebih besar, compress terlebih dahulu
+  ├─ Compression tools: TinyPNG, TinyJPG, Audacity
+  └─ Smaller file = faster load
+
+  Langkah 4: Check internet speed
+  ├─ Buka speedtest.net
+  ├─ Test internet kecepatan
+  ├─ Download speed < 1Mbps = sangat lambat
+  ├─ Jika lambat, hubungi ISP atau ganti WiFi
+  └─ Dengan connection cepat, website load instant
+
+================================================================================
+
+MASALAH LAINNYA
+
+Q: Floating hearts terlalu banyak/sedikit
+A: Edit Script.js baris 36:
+   setInterval(createFloatingHeart, 2500);
+   - Ubah 2500 ke 5000 untuk lebih sedikit (slow)
+   - Ubah 2500 ke 1000 untuk lebih banyak (fast)
+
+Q: Warna tidak sesuai yang diubah
+A: Buka Style.css, baris 8-20, check nilai color Anda
+   Pastikan format hex benar (#XXXXXX)
+   Hard refresh browser (Ctrl+Shift+R)
+
+Q: Music player tidak responsive
+A: Button terlalu kecil di mobile?
+   Edit Style.css @media (max-width: 480px)
+   Ubah .control-btn width & height
+
+Q: Foto terpotong/tidak full
+A: Edit Style.css line foto-frame
+   .photo-frame { object-fit: cover/contain }
+   Atau resize foto ke aspect ratio yang tepat
+
+Q: Teks terlalu besar/kecil
+A: Edit Style.css, cari font-size
+   Ubah nilai sesuai preferensi
+   Contoh: 1rem = 16px, 2rem = 32px
+
+================================================================================
+
+🎯 QUICK FIXES (PALING SERING):
+
+1. Foto tidak muncul?
+   → Check: foto.jpg ada di /assets/
+   → Refresh browser (Ctrl+R)
+
+2. Musik tidak play?
+   → Check: music.mp3 ada di /assets/
+   → Click Play button (Chrome block autoplay)
+
+3. Animasi lag?
+   → Close tab/aplikasi lain
+   → Use Chrome (paling smooth)
+
+4. CSS tidak muncul?
+   → Hard refresh (Ctrl+Shift+R)
+   → Check Style.css di directory
+
+5. JavaScript error?
+   → Check F12 Console
+   → Hard refresh cache
+
+================================================================================
+
+📞 RESOURCES UNTUK HELP:
+
+DOKUMENTASI:
+  ├─ MDN Web Docs: mdn.org
+  ├─ W3Schools: w3schools.com
+  ├─ CSS-Tricks: css-tricks.com
+  └─ Stack Overflow: stackoverflow.com
+
+TOOLS:
+  ├─ Color Picker: colorhexa.com
+  ├─ Image Compress: tinypng.com
+  ├─ Audio Convert: cloudconvert.com
+  ├─ Online Editor: codepen.io
+  └─ Regex Tester: regex101.com
+
+COMMUNITIES:
+  ├─ Reddit: r/webdev, r/learnprogramming
+  ├─ Discord: developer communities
+  ├─ GitHub: opensource projects
+  └─ YouTube: programming tutorials
+
+================================================================================
+
+Jika masalah tidak teratasi, coba:
+1. Restart browser
+2. Restart VS Code
+3. Restart komputer
+4. Clear browser cache completely
+5. Reinstall Live Server extension
+6. Try browser lain
+7. Search error message di Google
+
+Semoga website Anda berjalan sempurna! 💕

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+    <style>
+        .autoplay-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+        }
+        
+        .autoplay-banner.hidden {
+            display: none;
+        }
+        
+        .autoplay-content {
+            background: linear-gradient(135deg, #ff1744, #ff69b4);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(255, 23, 68, 0.4);
+            max-width: 400px;
+            animation: slideIn 0.5s ease-out;
+            pointer-events: auto;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .autoplay-content h2 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .autoplay-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .autoplay-btn {
+            background: white;
+            color: #ff1744;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10000;
+            position: relative;
+        }
+        
+        .autoplay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .autoplay-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Autoplay Banner -->
+    <div class="autoplay-banner" id="autoplayBanner">
+        <div class="autoplay-content" id="autoplayContent">
+            <h2>🎵 Putar Lagu ❤️</h2>
+            <p>Klik tombol di bawah untuk mendengarkan lagu Valentine spesial kami</p>
+            <button class="autoplay-btn" id="autoplayBtn" type="button">▶ Mulai Mendengarkan</button>
+        </div>
+    </div>
+
+    <!-- Background Floating Hearts -->
+    <div class="floating-hearts-container"></div>
+
+    <!-- Audio Player (Hidden) -->
+    <audio id="audioPlayer">
+        <source src="Assets/Sampai Jadi Debu - Banda Neira cover langit (speed up  reverb) tiktok version.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <section class="header-section">
+            <div class="header-content">
+                <h1 class="main-title fade-in">Happy Valentine</h1>
+                <p class="valentine-special-text fade-in">Pujaan Hatiku<br><span class="valentine-name">Alexandria Anatasya ❤️</span></p>
+                <h2 class="subtitle fade-in">Untuk Kamu, Cintaku 💕</h2>
+                <p class="valentine-date fade-in" id="valentineDate">14 Februari</p>
+            </div>
+        </section>
+
+        <!-- Photo Frame Section -->
+        <section class="photo-section">
+            <div class="photo-frame-wrapper">
+                <div class="photo-frame">
+                    <div class="frame-decoration frame-decoration-top"></div>
+                    <div class="frame-decoration frame-decoration-side-left"></div>
+                    <div class="frame-decoration frame-decoration-side-right"></div>
+                    <div class="frame-decoration frame-decoration-bottom"></div>
+                    
+                    <div class="photo-container">
+                        <img src="Assets/foto.jpg" alt="Foto Kita" class="photo-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Player Section -->
+        <section class="music-section">
+            <div class="music-player-card">
+                <h3 class="music-title">Our Song ❤️</h3>
+                
+                <!-- Vinyl Animation Section -->
+                <div class="vinyl-container">
+                    <div class="vinyl" id="vinyl-main">
+                        <div class="vinyl-inner">
+                            <div class="vinyl-center-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="player-controls">
+                    <button id="togglePlayBtn" class="control-btn toggle-play-btn" title="Play/Pause">
+                        <span class="btn-icon">▶</span>
+                    </button>
+                    
+                    <div class="progress-container">
+                        <span id="currentTime" class="time-display">0:00</span>
+                        <input type="range" id="progressBar" class="progress-bar" value="0" min="0" max="100">
+                        <span id="duration" class="time-display">0:00</span>
+                    </div>
+                </div>
+
+                <div class="volume-container">
+                    <span class="volume-icon">🔊</span>
+                    <input type="range" id="volumeControl" class="volume-slider" value="70" min="0" max="100">
+                    <span id="volumeValue" class="volume-value">70%</span>
+                </div>
+
+                <div class="loop-info">
+                    <label>
+                        <input type="checkbox" id="loopCheckbox" checked>
+                        <span>Loop Lagu</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Love Letter Section -->
+        <section class="letter-section">
+            <div class="letter-card">
+                <h3 class="letter-title">💌 Love Letter</h3>
+                <div class="letter-content">
+                    <p>
+                        Hai sayangku ❤️,<br><br>
+                        Aku tahu jarak ini nggak mudah. Nggak bisa ketemu kapan saja, nggak bisa peluk kamu saat kamu capek, dan nggak bisa selalu ada secara nyata di samping kamu. Tapi walaupun jauh, perasaanku ke kamu nggak pernah berubah — malah makin kuat.
+                    </p>
+                    <p>
+                        Setiap hari aku belajar sabar, belajar percaya, dan belajar kuat… karena aku punya kamu yang harus aku perjuangkan. Kangen itu pasti, tapi aku selalu yakin semua ini layak dijalani, selama ujungnya tetap kamu.
+                    </p>
+                    <p>
+                        Kadang aku cuma bisa lihat kamu lewat layar, denger suara kamu lewat telepon, dan nunggu pesan dari kamu. Tapi anehnya, itu aja sudah cukup buat bikin aku tenang. Kamu tetap terasa dekat, walaupun kita dipisahkan jarak.
+                    </p>
+                    <p>
+                        Aku mungkin nggak selalu bisa jagain kamu secara langsung, tapi doaku selalu sampai ke kamu. Aku selalu pengen kamu baik-baik saja, sehat, kuat, dan tetap jadi kamu yang aku sayang.
+                    </p>
+                    <p>
+                        Tunggu aku ya.<br>
+                        Suatu hari nanti, rindu ini nggak lagi jauh.
+                    </p>
+                    <p>
+                        <span class="letter-signature">— Dari aku, rumahmu yang jauh.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Surprise Photo Box Section (Extension) -->
+        <section class="surprise-section">
+            <div class="surprise-box" id="surpriseBox">
+                <div class="surprise-box-content">
+                    <p class="surprise-text">Buka Kejutan ❤️</p>
+                </div>
+            </div>
+            
+            <div class="photo-grid-container" id="photoGridContainer">
+                <div class="photo-grid">
+                    <div class="photo-grid-item">
+                        <img src="Assets/kado1.jpeg" alt="Kejutan Foto 1">
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="Assets/kado2.jpeg" alt="Kejutan Foto 2">
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="Assets/kado3.jpeg" alt="Kejutan Foto 3">
+                    </div>
+                    <div class="photo-grid-item">
+                        <img src="Assets/kado4.jpeg" alt="Kejutan Foto 4">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for you | Valentine 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

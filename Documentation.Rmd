@@ -1,0 +1,68 @@
+---
+title: "Valentine Website — Documentation"
+author: "Auto-generated"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+## Ringkasan Proyek
+
+Proyek ini adalah website bertema Valentine (HTML/CSS/JS) dengan fitur tambahan (extension) berupa:
+
+- Vinyl record animation yang sinkron dengan audio
+- Surprise photo box (4 foto)
+- Teks Valentine khusus (`Alexandria Anatasya`)
+
+File utama:
+
+- `Index.html` — markup utama
+- `Style.css` — styling lengkap
+- `Script.js` — behavior dan event handlers
+- `Assets/` — berisi gambar dan file audio (mp3, jpeg, jpg)
+
+## Cara melihat / merender
+
+1. Buka `Index.html` di browser (double-click atau Live Server).
+2. Untuk merender `Documentation.Rmd` menjadi HTML secara lokal (opsional):
+
+   - Pastikan terpasang R dan paket `rmarkdown`/`knitr`.
+
+   Contoh perintah di terminal R:
+
+   ```r
+   install.packages("rmarkdown")
+   rmarkdown::render("Documentation.Rmd")
+   ```
+
+   File hasilnya akan menjadi `Documentation.html` di folder yang sama.
+
+## Isi folder `Assets/`
+
+- mp3:
+  - `Banda Neira - Sampai Jadi Debu.mp3`
+  - `Di Beranda.mp3`
+  - `Sampai Jadi Debu - Banda Neira cover langit (speed up  reverb) tiktok version.mp3`
+- foto/kado:
+  - `foto.jpg`
+  - `kado1.jpeg`, `kado2.jpeg`, `kado3.jpeg`, `kado4.jpeg`
+  - `vl 2.jpeg`, `vl 3.jpeg`, `vl 4.jpeg`
+
+## Catatan penting
+
+- Beberapa browser memblokir autoplay audio tanpa interaksi pengguna. Situs menyediakan banner "Mulai Mendengarkan" yang harus diklik untuk memulai audio pada browser yang membatasi autoplay.
+- Semua perubahan extension dibuat secara non-destructive (menambah elemen/kelas baru tanpa menghapus struktur lama).
+
+## Link file di repository
+
+- `Index.html` — [Index.html](Index.html)
+- `Style.css` — [Style.css](Style.css)
+- `Script.js` — [Script.js](Script.js)
+- Folder `Assets/` — [Assets/](Assets)
+
+## Jika ingin saya bantu lagi
+
+- Saya bisa membuat `README.md` ringkas dari Rmd ini atau membuat release/tag di GitHub.
+
+---
+
+*Dokumentasi dibuat otomatis oleh tooling lokal.*
